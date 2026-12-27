@@ -1,3 +1,9 @@
-f=require('fs');e=process.env;i=e.MAKEFUN_INPUT_DIR;n=''+f.readdirSync(i)
-f.writeFileSync(e.MAKEFUN_OUTPUT_DIR+'/'+n.slice(0,-2)+'out',`${f.readFileSync(i+'/'+n)}`.replace(/([^\n]*)\n|([^\n]+)/g,(_,a,b=a)=>[...b].reverse().join``+`
-`))
+import fs from "fs";
+
+const inputDir = process.env.MAKEFUN_INPUT_DIR;
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR;
+const [file] = fs.readdirSync(inputDir);
+const text = fs.readFileSync(inputDir + "/" + file, "utf8");
+const reversed = text.replace(/[^\n]*/g, (line) => [...line].reverse().join(""));
+const result = text === "" || text.endsWith("\n") ? reversed : reversed + "\n";
+fs.writeFileSync(outputDir + "/" + file.slice(0, -3) + ".out", result);
